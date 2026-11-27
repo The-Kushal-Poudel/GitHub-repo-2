@@ -124,8 +124,13 @@ function mergePortfolio(payload) {
     : defaultData.profile;
 
   const hasProjectPayload = Array.isArray(payload.projects);
-  const backendProjects = hasProjectPayload ? payload.projects : [];
-  const projectItems = hasProjectPayload
+  const backendBySlug = new Map((hasProjectPayload ? payload.projects : []).map((project) => [project.slug, project]));
+  const backendProjects = cmsSnapshot.projects.map((curated) => {
+    const remote = backendBySlug.get(curated.slug);
+    // Curated descriptions, roles, status and order are authoritative; keep CMS media when available.
+    return { ...remote, ...curated, images: ["elaichi-restro", "sayumi-travels-and-tours", "converttree"].includes(curated.slug) ? curated.images : (arrayFromJson(remote?.images).length ? remote.images : curated.images) };
+  });
+  const projectItems = backendProjects.length
     ? backendProjects.map((project, index) => {
         const fallback = defaultData.projectsSection.items.find((item) => item.slug === project.slug) || {};
         const rawImages = arrayFromJson(project.images);
@@ -151,7 +156,7 @@ function mergePortfolio(payload) {
             ? arrayFromJson(project.features)
             : (fallback.features || []),
           githubLink: project.github_link || fallback.githubLink || null,
-          liveLink: project.live_link || fallback.liveLink || null,
+          liveLink: ["Not live", "Under development"].includes(project.status) ? null : (project.live_link || fallback.liveLink || null),
           status: project.status || fallback.status || "Project",
           images,
           image: hasBackendImageField ? firstImage : (fallback.image || null),

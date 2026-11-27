@@ -1,56 +1,74 @@
-import { useEffect } from "react";
-import { Link, useParams } from "react-router-dom";
-import { ArrowLeft } from "lucide-react";
-import Container from "../components/common/Container";
-import SEO from "../components/common/SEO";
+import { useEffect } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { ArrowLeft, ArrowUpRight } from 'lucide-react';
+import '@fontsource-variable/bricolage-grotesque/wdth.css';
+import '@fontsource-variable/newsreader/wght.css';
+import '../styles/home.css';
+import '../styles/project.css';
+import '../styles/blog.css';
+import SEO from '../components/common/SEO';
+import useCardStack from '../lib/useCardStack';
+import { SiteFooter, SiteHeader } from '../components/v2/Chrome';
+
+const minutes = (paras) => Math.max(1, Math.round(paras.join(' ').split(/\s+/).length / 200));
 
 export default function BlogDetail({ data }) {
   const { id } = useParams();
-  const blog = data.blogsSection.items.find((item) => item.id === id);
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [id]);
+  const { profile } = data;
+  const blogs = data.blogsSection.items;
+  const at = blogs.findIndex((b) => String(b.id) === String(id));
+  const blog = blogs[at];
+  const next = at >= 0 && blogs.length > 1 ? blogs[(at + 1) % blogs.length] : null;
+  useCardStack(id);
+  useEffect(() => { window.scrollTo(0, 0); }, [id]);
 
   if (!blog) {
     return (
-      <div className="detail-page-offset bg-[#eeeae1]">
-        <Container className="flex min-h-[70vh] flex-col justify-center py-20">
-          <h1 className="text-5xl font-black tracking-[-0.05em]">Note not found.</h1>
-          <Link to="/" className="mt-8 inline-flex w-fit items-center gap-2 rounded-full bg-[#171817] px-5 py-3 text-sm font-bold text-white">
-            <ArrowLeft size={15} /> Back home
-          </Link>
-        </Container>
+      <div className="v2" id="top">
+        <SiteHeader profile={profile} />
+        <div className="v2-cards"><section className="v2p-a"><h1 className="v2p-title">Note not found.</h1><Link viewTransition className="v2-btn" to="/#blogs" style={{ marginTop: '2rem' }}>Back to all notes</Link></section></div>
+        <SiteFooter profile={profile} />
       </div>
     );
   }
 
+  const paras = blog.content || [];
   return (
-    <article className="detail-page-offset bg-[#eeeae1] text-[#171817]">
+    <div className="v2" id="top">
       <SEO title={blog.title} description={blog.description} url={`/blog/${blog.id}`} type="article" />
-      <section className="bg-[#191b1a] py-10 text-white sm:py-16 lg:py-20">
-        <Container className="max-w-[1040px]">
-          <Link to="/#blogs" className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.13em] text-white/38 hover:text-white">
-            <ArrowLeft size={14} /> Back to notes
-          </Link>
+      <div className="v2n-progress" aria-hidden="true" />
+      <SiteHeader profile={profile} />
+      <div className="v2-cards">
+        <section className="v2p-a v2n-hero" aria-labelledby="v2n-h1">
+          <Link viewTransition className="v2p-back" to="/#blogs"><ArrowLeft size={18} aria-hidden="true" /> All notes</Link>
+          <h1 id="v2n-h1" className="v2n-title">{blog.title}</h1>
+          <p className="v2-lead">{blog.description}</p>
+        </section>
 
-          <header className="mt-9 sm:mt-12">
-            <div className="flex gap-4 text-[9px] font-bold uppercase tracking-[0.16em] text-[#ff9f85]">
-              <span>{blog.category}</span><span>•</span><span>{blog.date}</span>
-            </div>
-            <h1 className="text-balance mt-4 text-[2.35rem] font-black leading-[0.98] tracking-[-0.052em] sm:mt-5 sm:text-6xl sm:leading-[0.97] sm:tracking-[-0.058em] lg:text-7xl">{blog.title}</h1>
-            <p className="mt-6 max-w-3xl text-base leading-8 text-white/52">{blog.description}</p>
-          </header>
-        </Container>
-      </section>
+        <section className="v2p-b v2n-body" aria-label="Note">
+          <dl className="v2n-meta">
+            <div><dt>Published</dt><dd>{blog.date}</dd></div>
+            {blog.category && <div><dt>Topic</dt><dd>{blog.category}</dd></div>}
+            <div><dt>Reading time</dt><dd>{minutes(paras)} min</dd></div>
+          </dl>
+          <article className="v2n-text">
+            {paras.map((p, n) => (/^#{2,3}\s+/.test(p) ? <h2 key={n}>{p.replace(/^#{2,3}\s+/, '')}</h2> : <p key={n}>{p}</p>))}
+            {blog.link && <a className="v2-go" href={blog.link} target="_blank" rel="noreferrer">Read the original <ArrowUpRight size={18} aria-hidden="true" /></a>}
+          </article>
+        </section>
 
-      <Container className="max-w-[980px] py-10 sm:py-16">
-        <div className="mx-auto max-w-[760px]">
-          {blog.content.map((paragraph, index) => (
-            <p key={paragraph} className={`mb-6 text-[16px] leading-7 text-black/64 sm:mb-7 sm:text-[17px] sm:leading-8 ${index === 0 ? "first-letter:float-left first-letter:mr-3 first-letter:text-6xl first-letter:font-black first-letter:leading-[.82] first-letter:text-[#e75738]" : ""}`}>{paragraph}</p>
-          ))}
-        </div>
-      </Container>
-    </article>
+        {next && (
+          <section className="v2p-next" aria-label="Next note">
+            <Link viewTransition to={`/blog/${next.id}`}>
+              <span className="v2p-nl">Next note</span>
+              <span className="v2p-nt v2n-nt">{next.title}</span>
+              <span className="v2p-nd">{next.description}</span>
+              <ArrowUpRight className="v2p-na" size={44} aria-hidden="true" />
+            </Link>
+          </section>
+        )}
+      </div>
+      <SiteFooter profile={profile} />
+    </div>
   );
 }

@@ -136,62 +136,88 @@
   },
   "projects": [
     {
-      "id": 1,
-      "title": "Mark Instantly",
-      "slug": "mark-instantly",
-      "description": "A document signing product with transaction workflows, signer sessions, PDF finalization, billing entitlements and durable background processing.",
-      "role": "Backend architecture & product engineering",
-      "tech_stack": [
-        "Spring Boot",
-        "PostgreSQL",
-        "Stripe",
-        "Docker"
-      ],
-      "features": [
-        "Document transaction and signer lifecycle rules",
-        "Secure signer PDF and field workflows",
-        "Final PDF generation with locking and after-commit processing",
-        "Subscription entitlements, usage limits and storage reservations",
-        "Stripe webhook idempotency and billing administration",
-        "Durable email outbox and post-transaction notifications"
-      ],
-      "github_link": null,
-      "live_link": null,
-      "status": "Private product",
-      "sort_order": 1,
-      "is_visible": true,
-      "created_at": "2026-09-11T16:38:33.000000Z",
-      "updated_at": "2026-09-11T16:38:33.000000Z",
-      "images": []
-    },
-    {
-      "id": 2,
-      "title": "Lions Den",
-      "slug": "lions-den-hospitality-platform",
-      "description": "A multi-module hospitality product covering rooms, dining, wellness, experiences, offers, bookings, notifications and admin operations.",
+      "id": "elaichi-restro",
+      "slug": "elaichi-restro",
+      "title": "Elaichi Restro",
+      "description": "Restaurant ordering functionality covering cart, checkout and order records.",
       "role": "Full-stack development",
       "tech_stack": [
         "Laravel",
+        "PHP",
+        "MySQL"
+      ],
+      "features": [
+        "Cart and checkout",
+        "Customer and order records",
+        "Order items and session handling",
+        "Responsive cart interface"
+      ],
+      "github_link": null,
+      "live_link": "https://lionsdenhotelresort.com/elaichi-restro",
+      "status": "Project contribution",
+      "sort_order": 1,
+      "is_visible": true,
+      "images": [
+        {
+          "url": "/project-images/elaichi/cover.webp",
+          "alt": "Elaichi Restro homepage and restaurant hero"
+        },
+        {
+          "url": "/project-images/elaichi/menu.webp",
+          "alt": "Elaichi Restro menu and ordering interface"
+        },
+        {
+          "url": "/project-images/elaichi/reservation.webp",
+          "alt": "Elaichi Restro table reservation page"
+        },
+        {
+          "url": "/project-images/elaichi/venue.webp",
+          "alt": "Elaichi Restro venue location and footer"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Sayumi Travels",
+      "slug": "sayumi-travels-and-tours",
+      "description": "A dynamic travel and tours website with packages, destinations, enquiry flows and content administration.",
+      "role": "Full-stack Laravel development",
+      "tech_stack": [
+        "Laravel",
         "MySQL",
-        "Blade",
         "Tailwind CSS"
       ],
       "features": [
-        "Room availability, guest booking and charge breakdown workflows",
-        "Dining reservation slot integrity and safe status flows",
-        "Independent CMS modules for rooms, offers, wellness and content",
-        "Admin dashboards, notification counts and operational summaries",
-        "Customer-only portal and account separation",
-        "Responsive booking and content interfaces"
+        "Dynamic travel package management",
+        "Destination and service content pages",
+        "Booking enquiry workflow",
+        "Responsive customer-facing UI"
       ],
       "github_link": null,
-      "live_link": null,
-      "status": "Active development",
+      "live_link": "https://www.sayumiglobal.com/",
+      "status": "Live",
       "sort_order": 2,
       "is_visible": true,
       "created_at": "2026-09-11T16:38:33.000000Z",
-      "updated_at": "2026-09-11T16:38:33.000000Z",
-      "images": []
+      "updated_at": "2026-09-11T18:20:48.000000Z",
+      "images": [
+        {
+          "url": "/project-images/sayumi/home.webp",
+          "alt": "Sayumi Global homepage and package search"
+        },
+        {
+          "url": "/project-images/sayumi/destinations.webp",
+          "alt": "Domestic and international destinations"
+        },
+        {
+          "url": "/project-images/sayumi/domestic-packages.webp",
+          "alt": "Domestic travel packages"
+        },
+        {
+          "url": "/project-images/sayumi/international-packages.webp",
+          "alt": "International travel packages"
+        }
+      ]
     },
     {
       "id": 3,
@@ -221,8 +247,8 @@
       "updated_at": "2026-09-11T16:38:33.000000Z",
       "images": [
         {
-          "url": "/project-images/converttree/converttree-home.webp",
-          "alt": "ConvertTree homepage — all-in-one online tools platform"
+          "url": "/project-images/converttree/converttree-cover.png",
+          "alt": "ConvertTree all-tools interface and toolbox overview"
         },
         {
           "url": "/project-images/converttree/converttree-image-to-pdf.webp",
@@ -231,49 +257,6 @@
         {
           "url": "/project-images/converttree/converttree-bulk-email.webp",
           "alt": "ConvertTree Bulk Email workflow and campaign setup"
-        }
-      ]
-    },
-    {
-      "id": 5,
-      "title": "Sayumi Travels",
-      "slug": "sayumi-travels-and-tours",
-      "description": "A dynamic travel and tours website with packages, destinations, enquiry flows and content administration.",
-      "role": "Full-stack Laravel development",
-      "tech_stack": [
-        "Laravel",
-        "MySQL",
-        "Tailwind CSS"
-      ],
-      "features": [
-        "Dynamic travel package management",
-        "Destination and service content pages",
-        "Booking enquiry workflow",
-        "Responsive customer-facing UI"
-      ],
-      "github_link": null,
-      "live_link": "https://sayumiglobal.com/",
-      "status": "Live",
-      "sort_order": 5,
-      "is_visible": true,
-      "created_at": "2026-09-11T16:38:33.000000Z",
-      "updated_at": "2026-09-11T18:20:48.000000Z",
-      "images": [
-        {
-          "url": "/project Images/sayumi.webp",
-          "alt": "Sayumi Travels preview"
-        },
-        {
-          "url": "/cms-media/images/ZnsudVh9tZEYqjQade5XdTDAlqQhkfaCgyMxEgxm.png",
-          "alt": "jkbk"
-        },
-        {
-          "url": "/cms-media/images/2qvkHTNPFD5W0iUToMnU7F8uUDw1o6uqxnWS0zJ3.png",
-          "alt": null
-        },
-        {
-          "url": "/cms-media/images/NCRKZa3WLSz47cHRbZV9eV3oqEyWQbFuMWUVFrDI.jpg",
-          "alt": null
         }
       ]
     },
@@ -298,10 +281,102 @@
       "github_link": null,
       "live_link": "https://nepalformation.com/",
       "status": "Website",
-      "sort_order": 6,
+      "sort_order": 4,
       "is_visible": true,
       "created_at": "2026-09-11T16:38:33.000000Z",
       "updated_at": "2026-09-11T16:38:33.000000Z",
+      "images": []
+    },
+    {
+      "id": "malekungchha",
+      "slug": "malekungchha",
+      "title": "Malekungchha",
+      "description": "Corporate website redesign focused on navigation, responsive layouts and contact workflows.",
+      "role": "Website redesign contribution",
+      "tech_stack": [],
+      "features": [
+        "Responsive layouts",
+        "Mobile navigation",
+        "Interface animations",
+        "Contact workflows"
+      ],
+      "github_link": null,
+      "live_link": null,
+      "status": "Project contribution",
+      "sort_order": 5,
+      "is_visible": true,
+      "images": []
+    },
+    {
+      "id": "divya-jyoti-hydropower",
+      "slug": "divya-jyoti-hydropower",
+      "title": "Divya Jyoti Hydropower",
+      "description": "Hydropower company website redesign focused on corporate information and responsive presentation.",
+      "role": "Website redesign contribution",
+      "tech_stack": [],
+      "features": [
+        "Responsive banners",
+        "Company information sections",
+        "Partner grid",
+        "Header and footer updates"
+      ],
+      "github_link": null,
+      "live_link": "https://divyajyotihydro.com/",
+      "status": "Project contribution",
+      "sort_order": 6,
+      "is_visible": true,
+      "images": []
+    },
+    {
+      "id": 1,
+      "title": "Mark Instantly",
+      "slug": "mark-instantly",
+      "description": "A document signing product with transaction workflows, signer sessions, PDF finalization, billing entitlements and durable background processing.",
+      "role": "Backend engineering contribution",
+      "tech_stack": [
+        "Spring Boot",
+        "PostgreSQL",
+        "Stripe",
+        "Docker"
+      ],
+      "features": [
+        "Document transaction and signer lifecycle rules",
+        "Secure signer PDF and field workflows",
+        "Final PDF generation with locking and after-commit processing",
+        "Subscription entitlements, usage limits and storage reservations",
+        "Stripe webhook idempotency and billing administration",
+        "Durable email outbox and post-transaction notifications"
+      ],
+      "github_link": null,
+      "live_link": null,
+      "status": "Not live",
+      "sort_order": 7,
+      "is_visible": true,
+      "created_at": "2026-09-11T16:38:33.000000Z",
+      "updated_at": "2026-09-11T16:38:33.000000Z",
+      "images": []
+    },
+    {
+      "id": "plant-variety",
+      "slug": "plant-variety",
+      "title": "Plant Variety",
+      "description": "Selected page redesigns for an existing online plant store, including the homepage, product page and new arrivals catalog.",
+      "role": "Frontend redesign contribution",
+      "tech_stack": [
+        "Laravel",
+        "Blade"
+      ],
+      "features": [
+        "Homepage redesign",
+        "Product detail layout",
+        "New arrivals catalog and filters",
+        "Responsive UI"
+      ],
+      "github_link": null,
+      "live_link": null,
+      "status": "Under development",
+      "sort_order": 8,
+      "is_visible": true,
       "images": []
     }
   ],

@@ -90,76 +90,81 @@ export const portfolioData = {
       "These are not tutorial CRUD apps. They include permissions, lifecycle rules, admin operations, billing, booking logic, file workflows and the user-facing layer around them.",
     items: [
       {
-        id: "mark-instantly",
-        slug: "mark-instantly",
-        title: "Mark Instantly",
-        kicker: "E-signature platform",
-        description:
-          "A document signing product with transaction workflows, signer sessions, PDF finalization, billing entitlements and durable background processing.",
-        techStack: ["Spring Boot", "PostgreSQL", "Stripe", "Docker"],
-        role: "Backend architecture & product engineering",
-        features: [
-          "Document transaction and signer lifecycle rules",
-          "Secure signer PDF and field workflows",
-          "Final PDF generation with locking and after-commit processing",
-          "Subscription entitlements, usage limits and storage reservations",
-          "Stripe webhook idempotency and billing administration",
-          "Durable email outbox and post-transaction notifications",
+        "id": "elaichi-restro",
+        "slug": "elaichi-restro",
+        "image": "/project-images/elaichi/cover.webp",
+        "imageAlt": "Elaichi Restro homepage and restaurant hero",
+        "images": [{"url": "/project-images/elaichi/cover.webp", "alt": "Elaichi Restro homepage and restaurant hero"}, {"url": "/project-images/elaichi/menu.webp", "alt": "Elaichi Restro menu and ordering interface"}, {"url": "/project-images/elaichi/reservation.webp", "alt": "Elaichi Restro table reservation page"}, {"url": "/project-images/elaichi/venue.webp", "alt": "Elaichi Restro venue location and footer"}],
+        "liveLink": "https://lionsdenhotelresort.com/elaichi-restro",
+        "title": "Elaichi Restro",
+        "kicker": "Restaurant ordering module",
+        "description": "Restaurant ordering functionality covering cart, checkout and order records.",
+        "techStack": [
+          "Laravel",
+          "PHP",
+          "MySQL"
         ],
-        challenge:
-          "The core challenge was keeping signing, billing and document state consistent when several operations could happen concurrently or fail mid-flow.",
-        outcome:
-          "The architecture was hardened around lifecycle guards, idempotency, transaction boundaries and safer document finalization so the product can evolve without fragile state transitions.",
-        problem:
-          "Signing looks simple from the outside, but the backend has to coordinate documents, signers, fields, sessions, files, billing limits and notifications without letting one failed step corrupt the rest of the transaction.",
-        contribution:
-          "I worked on the backend architecture and product rules: tightening document lifecycle guards, securing signer access, hardening finalization, introducing usage and storage controls, and making billing and email processing resilient to retries and partial failure.",
-        architecture: ["Transaction", "Signer sessions", "Field workflow", "Final PDF", "Billing + outbox"],
-        decisions: [
-          "Make illegal state transitions impossible at the service layer instead of relying on the UI.",
-          "Finalize signed documents after commit and use locking so concurrent requests cannot generate conflicting final files.",
-          "Treat Stripe webhooks and background email delivery as retryable, idempotent workflows.",
+        "role": "Full-stack development",
+        "features": [
+          "Cart and checkout",
+          "Customer and order records",
+          "Order items and session handling",
+          "Responsive cart interface"
         ],
-        takeaway:
-          "This project is the clearest example of how I approach backend work: model the lifecycle first, then make every edge case obey it.",
-        tone: "ink",
-        status: "Private product",
+        "problem": "Restaurant ordering functionality covering cart, checkout and order records.",
+        "challenge": "Restaurant ordering functionality covering cart, checkout and order records.",
+        "contribution": "I worked on the restaurant cart, checkout flow, order data and customer sessions.",
+        "architecture": [
+          "Menu",
+          "Cart",
+          "Checkout",
+          "Order records"
+        ],
+        "decisions": [
+          "Keep order and customer data separate from temporary cart state."
+        ],
+        "outcome": "Restaurant ordering workflows and their supporting data model were developed.",
+        "takeaway": "A practical example of connecting customer-facing interactions with backend records.",
+        "tone": "forest",
+        "status": "Project contribution"
       },
       {
-        id: "lions-den",
-        slug: "lions-den-hospitality-platform",
-        title: "Lions Den",
-        kicker: "Hospitality platform",
+        id: "sayumi",
+        slug: "sayumi-travels-and-tours",
+        title: "Sayumi Travels",
+        kicker: "Travel website & CMS",
         description:
-          "A multi-module hospitality product covering rooms, dining, wellness, experiences, offers, bookings, notifications and admin operations.",
-        techStack: ["Laravel", "MySQL", "Blade", "Tailwind CSS"],
-        role: "Full-stack development",
+          "A dynamic travel and tours website with packages, destinations, enquiry flows and content administration.",
+        techStack: ["Laravel", "MySQL", "Tailwind CSS"],
+        role: "Full-stack Laravel development",
         features: [
-          "Room availability, guest booking and charge breakdown workflows",
-          "Dining reservation slot integrity and safe status flows",
-          "Independent CMS modules for rooms, offers, wellness and content",
-          "Admin dashboards, notification counts and operational summaries",
-          "Customer-only portal and account separation",
-          "Responsive booking and content interfaces",
+          "Dynamic travel package management",
+          "Destination and service content pages",
+          "Booking enquiry workflow",
+          "Responsive customer-facing UI",
         ],
         challenge:
-          "The system grew across many business modules, so maintaining clean boundaries between customer flows, admin operations and booking state became essential.",
+          "The goal was to keep content manageable for administrators while presenting destinations and packages clearly on the public site.",
         outcome:
-          "The project evolved into a broader hospitality system rather than a brochure site, with reusable admin patterns and more reliable booking logic.",
+          "The result is a live, content-driven travel site that can be maintained without code changes for routine updates.",
         problem:
-          "The product had to serve guests and hotel staff at the same time. Rooms, dining, wellness, events and offers each had different workflows, while availability, pricing and status changes still needed to stay consistent.",
+          "The public site needed to sell destinations visually, while the team behind it needed a straightforward way to keep packages and travel content current without developer involvement.",
         contribution:
-          "I built across the Laravel stack: customer booking flows, availability rules, admin CMS modules, notification behavior, account separation, pricing breakdowns and the interface around those workflows.",
-        architecture: ["Guest journey", "Availability + pricing", "Booking state", "Admin operations", "Notifications"],
+          "I implemented the Laravel content structure, responsive public pages and enquiry flow, with a backend that keeps recurring content updates inside the admin experience.",
+        architecture: ["Admin content", "Packages", "Destinations", "Public pages", "Enquiries"],
         decisions: [
-          "Keep customer and administrative concerns separated even when they operate on the same booking records.",
-          "Protect reservation time slots and status transitions in backend logic rather than trusting form state.",
-          "Reuse CMS and notification patterns across modules without forcing every hospitality feature into one generic model.",
+          "Model repeatable travel content in the CMS instead of hard-coding marketing pages.",
+          "Keep the enquiry path visible and lightweight rather than forcing users through a heavy booking process.",
+          "Use the public visual hierarchy to sell the destination while keeping editing workflows practical for administrators.",
         ],
         takeaway:
-          "The value here is not a single booking page; it is turning a growing hospitality site into an operational product without losing control of the workflows.",
-        tone: "forest",
-        status: "Active development",
+          "Sayumi is a good example of balancing a polished marketing surface with a backend that non-developers can actually maintain.",
+        tone: "sunset",
+        status: "Live",
+        liveLink: "https://www.sayumiglobal.com/",
+        image: "/project-images/sayumi/home.webp",
+        imageAlt: "Sayumi Global homepage and package search",
+        images: [{"url": "/project-images/sayumi/home.webp", "alt": "Sayumi Global homepage and package search"}, {"url": "/project-images/sayumi/destinations.webp", "alt": "Domestic and international destinations"}, {"url": "/project-images/sayumi/domestic-packages.webp", "alt": "Domestic travel packages"}, {"url": "/project-images/sayumi/international-packages.webp", "alt": "International travel packages"}],
       },
       {
         id: "converttree",
@@ -196,12 +201,12 @@ export const portfolioData = {
         tone: "sand",
         status: "Product build",
         liveLink: "https://www.converttree.com/",
-        image: "/project-images/converttree/converttree-home.webp",
-        imageAlt: "ConvertTree homepage — all-in-one online tools platform",
+        image: "/project-images/converttree/converttree-cover.png",
+        imageAlt: "ConvertTree all-tools interface and toolbox overview",
         images: [
           {
-            url: "/project-images/converttree/converttree-home.webp",
-            alt: "ConvertTree homepage — all-in-one online tools platform",
+            url: "/project-images/converttree/converttree-cover.png",
+            alt: "ConvertTree all-tools interface and toolbox overview",
           },
           {
             url: "/project-images/converttree/converttree-image-to-pdf.webp",
@@ -212,78 +217,6 @@ export const portfolioData = {
             alt: "ConvertTree Bulk Email workflow and campaign setup",
           },
         ],
-      },
-      {
-        id: "paisaa-kaha-gayo",
-        slug: "paisaa-kaha-gayo",
-        title: "Paisaa Kaha Gayo",
-        kicker: "Personal finance Android app",
-        description:
-          "A private-first money tracking Android app with budgets, recurring transactions, insights, backup/restore and bilingual localization.",
-        techStack: ["Kotlin", "Jetpack Compose", "Room", "MVVM"],
-        role: "Android product development",
-        features: [
-          "Transaction CRUD, filters, sorting and undo",
-          "Monthly budgets and previous-month copying",
-          "Recurring transaction manager and automatic entries",
-          "Backup, restore and CSV export",
-          "PIN lock, biometric access and lifecycle locking",
-          "English and Nepali localization",
-        ],
-        challenge:
-          "The app needed to stay simple for daily use while supporting budgeting, recurring money flows, local storage and privacy-sensitive features.",
-        outcome:
-          "The core feature set was completed and the Android build verified successfully with the security and data-management flows integrated.",
-        problem:
-          "Personal finance apps only work when entering data is quick enough to become a habit. The app needed richer budgeting and recurring features without turning everyday expense entry into work.",
-        contribution:
-          "I built the app with Compose, Room and MVVM, covering transaction flows, budgets, recurring entries, local insights, backup and restore, bilingual UI, and privacy controls such as PIN and biometric locking.",
-        architecture: ["Compose UI", "ViewModel", "Room data", "Insights", "Backup + security"],
-        decisions: [
-          "Keep financial data local-first so the core app remains fast, private and usable without an account.",
-          "Separate recurring rules from generated transactions so automation stays understandable and reversible.",
-          "Make security lifecycle-aware so sensitive screens re-lock correctly when the app leaves the foreground.",
-        ],
-        takeaway:
-          "This project pushed me beyond web development and reinforced the same principle: good product architecture should make the safe path the easy path.",
-        tone: "blue",
-        status: "Android app",
-      },
-      {
-        id: "sayumi",
-        slug: "sayumi-travels-and-tours",
-        title: "Sayumi Travels",
-        kicker: "Travel website & CMS",
-        description:
-          "A dynamic travel and tours website with packages, destinations, enquiry flows and content administration.",
-        techStack: ["Laravel", "MySQL", "Tailwind CSS"],
-        role: "Full-stack Laravel development",
-        features: [
-          "Dynamic travel package management",
-          "Destination and service content pages",
-          "Booking enquiry workflow",
-          "Responsive customer-facing UI",
-        ],
-        challenge:
-          "The goal was to keep content manageable for administrators while presenting destinations and packages clearly on the public site.",
-        outcome:
-          "The result is a live, content-driven travel site that can be maintained without code changes for routine updates.",
-        problem:
-          "The public site needed to sell destinations visually, while the team behind it needed a straightforward way to keep packages and travel content current without developer involvement.",
-        contribution:
-          "I implemented the Laravel content structure, responsive public pages and enquiry flow, with a backend that keeps recurring content updates inside the admin experience.",
-        architecture: ["Admin content", "Packages", "Destinations", "Public pages", "Enquiries"],
-        decisions: [
-          "Model repeatable travel content in the CMS instead of hard-coding marketing pages.",
-          "Keep the enquiry path visible and lightweight rather than forcing users through a heavy booking process.",
-          "Use the public visual hierarchy to sell the destination while keeping editing workflows practical for administrators.",
-        ],
-        takeaway:
-          "Sayumi is a good example of balancing a polished marketing surface with a backend that non-developers can actually maintain.",
-        tone: "sunset",
-        status: "Live",
-        liveLink: "https://sayumiglobal.com/",
-        image: "/project Images/sayumi.webp",
       },
       {
         id: "nepal-formation",
@@ -318,6 +251,138 @@ export const portfolioData = {
           "This project demonstrates restraint: not every business problem needs a complex application, but simple work still deserves strong structure and execution.",
         tone: "plum",
         status: "Website",
+        liveLink: "https://nepalformation.com/",
+      },
+      {
+        "id": "malekungchha",
+        "slug": "malekungchha",
+        "title": "Malekungchha",
+        "kicker": "Corporate website",
+        "description": "Corporate website redesign focused on navigation, responsive layouts and contact workflows.",
+        "techStack": [],
+        "role": "Website redesign contribution",
+        "features": [
+          "Responsive layouts",
+          "Mobile navigation",
+          "Interface animations",
+          "Contact workflows"
+        ],
+        "problem": "Corporate website redesign focused on navigation, responsive layouts and contact workflows.",
+        "challenge": "Corporate website redesign focused on navigation, responsive layouts and contact workflows.",
+        "contribution": "I contributed to the redesign, mobile navigation, animations and contact workflows.",
+        "architecture": [
+          "Navigation",
+          "Content",
+          "Contact"
+        ],
+        "decisions": [
+          "Keep navigation and contact actions accessible on smaller screens."
+        ],
+        "outcome": "Contributed to the revised website interface.",
+        "takeaway": "Responsive design should support the visitor’s path through the content.",
+        "tone": "forest",
+        "status": "Project contribution"
+      },
+      {
+        "id": "divya-jyoti-hydropower",
+        "slug": "divya-jyoti-hydropower",
+        "liveLink": "https://divyajyotihydro.com/",
+        "title": "Divya Jyoti Hydropower",
+        "kicker": "Corporate website",
+        "description": "Hydropower company website redesign focused on corporate information and responsive presentation.",
+        "techStack": [],
+        "role": "Website redesign contribution",
+        "features": [
+          "Responsive banners",
+          "Company information sections",
+          "Partner grid",
+          "Header and footer updates"
+        ],
+        "problem": "Hydropower company website redesign focused on corporate information and responsive presentation.",
+        "challenge": "Hydropower company website redesign focused on corporate information and responsive presentation.",
+        "contribution": "I worked on header layout, banners, company sections, partner grids and footer updates.",
+        "architecture": [
+          "Header",
+          "Company content",
+          "Partners",
+          "Footer"
+        ],
+        "decisions": [
+          "Keep corporate information readable and maintain consistent layouts across screen sizes."
+        ],
+        "outcome": "Contributed to the updated corporate website presentation.",
+        "takeaway": "Content hierarchy matters as much as visual polish.",
+        "tone": "forest",
+        "status": "Project contribution"
+      },
+      {
+        id: "mark-instantly",
+        slug: "mark-instantly",
+        title: "Mark Instantly",
+        kicker: "E-signature platform",
+        description:
+          "A document signing product with transaction workflows, signer sessions, PDF finalization, billing entitlements and durable background processing.",
+        techStack: ["Spring Boot", "PostgreSQL", "Stripe", "Docker"],
+        role: "Backend engineering contribution",
+        features: [
+          "Document transaction and signer lifecycle rules",
+          "Secure signer PDF and field workflows",
+          "Final PDF generation with locking and after-commit processing",
+          "Subscription entitlements, usage limits and storage reservations",
+          "Stripe webhook idempotency and billing administration",
+          "Durable email outbox and post-transaction notifications",
+        ],
+        challenge:
+          "The core challenge was keeping signing, billing and document state consistent when several operations could happen concurrently or fail mid-flow.",
+        outcome:
+          "The architecture was hardened around lifecycle guards, idempotency, transaction boundaries and safer document finalization so the product can evolve without fragile state transitions.",
+        problem:
+          "Signing looks simple from the outside, but the backend has to coordinate documents, signers, fields, sessions, files, billing limits and notifications without letting one failed step corrupt the rest of the transaction.",
+        contribution:
+          "I worked on the backend architecture and product rules: tightening document lifecycle guards, securing signer access, hardening finalization, introducing usage and storage controls, and making billing and email processing resilient to retries and partial failure.",
+        architecture: ["Transaction", "Signer sessions", "Field workflow", "Final PDF", "Billing + outbox"],
+        decisions: [
+          "Make illegal state transitions impossible at the service layer instead of relying on the UI.",
+          "Finalize signed documents after commit and use locking so concurrent requests cannot generate conflicting final files.",
+          "Treat Stripe webhooks and background email delivery as retryable, idempotent workflows.",
+        ],
+        takeaway:
+          "This project is the clearest example of how I approach backend work: model the lifecycle first, then make every edge case obey it.",
+        tone: "ink",
+        status: "Not live",
+      },
+      {
+        "id": "plant-variety",
+        "slug": "plant-variety",
+        "title": "Plant Variety",
+        "kicker": "E-commerce website",
+        "description": "Selected page redesigns for an existing online plant store, including the homepage, product page and new arrivals catalog.",
+        "techStack": [
+          "Laravel",
+          "Blade"
+        ],
+        "role": "Frontend redesign contribution",
+        "features": [
+          "Homepage redesign",
+          "Product detail layout",
+          "New arrivals catalog and filters",
+          "Responsive UI"
+        ],
+        "problem": "Selected page redesigns for an existing online plant store, including the homepage, product page and new arrivals catalog.",
+        "challenge": "Selected page redesigns for an existing online plant store, including the homepage, product page and new arrivals catalog.",
+        "contribution": "I contributed to the page redesigns and responsive frontend presentation, rather than building the entire store.",
+        "architecture": [
+          "Homepage",
+          "Catalog",
+          "Product detail"
+        ],
+        "decisions": [
+          "Maintain existing Laravel/Blade integration while improving the browsing experience."
+        ],
+        "outcome": "Contributed to the storefront redesign.",
+        "takeaway": "A redesign should improve usability without unnecessarily replacing existing functionality.",
+        "tone": "forest",
+        "status": "Under development"
       },
     ],
   },

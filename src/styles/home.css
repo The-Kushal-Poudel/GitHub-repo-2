@@ -101,3 +101,14 @@ background:var(--teal);color:var(--ink);font:400 clamp(1.0625rem,1rem + .3vw,1.2
 }
 @media (max-width:520px){.v2-groups{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.v2-cards>section{position:relative;transform:none;filter:none}.v2-pic{animation:none}}
+
+/* Motion polish: page transitions and screenshot reveals */
+.v2-head{view-transition-name:site-head}
+::view-transition-group(root){animation-duration:.45s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+@keyframes v2-wipe{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .v2-shot,.v2p-cover img,.v2p-shots button{animation:v2-wipe linear both;animation-timeline:view();animation-range:entry 5% cover 28%}
+  }
+}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}

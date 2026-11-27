@@ -40,7 +40,9 @@ export default function App() {
   const reducedMotion = useReducedMotion();
   const { data } = usePortfolioData();
   const { site, navItems, profile } = data;
-  const isHome = useLocation().pathname === "/";
+  const { pathname } = useLocation();
+  // The homepage, project pages and note pages (new design) render their own header and footer.
+  const isHome = pathname === "/" || pathname.startsWith("/project/") || pathname.startsWith("/blog/");
 
   return (
     <div className="min-h-screen overflow-x-clip bg-[#efe9df] text-[#1c1a17]">

@@ -91,11 +91,11 @@ function Work({ data }) {
       {s.description && <p className="v2-intro">{s.description}</p>}
       {s.items.map((p) => (
         <article className="v2-proj" key={p.id}>
-          <div><h3><Link to={`/project/${p.slug}`}>{p.title}</Link></h3><p className="v2-st">{p.status}</p></div>
+          <div><h3><Link viewTransition to={`/project/${p.slug}`}>{p.title}</Link></h3><p className="v2-st">{p.status}</p></div>
           <div>
             <p className="v2-ds">{p.description}</p>
             <p className="v2-rl"><strong>{p.role}.</strong>{p.techStack?.length ? ` Built with ${p.techStack.length > 1 ? `${p.techStack.slice(0, -1).join(', ')} and ${p.techStack.at(-1)}` : p.techStack[0]}.` : ''}</p>
-            <Link className="v2-go" to={`/project/${p.slug}`}>View project <ArrowUpRight size={18} aria-hidden="true" /><span className="v2-sr"> {p.title}</span></Link>
+            <Link viewTransition className="v2-go" to={`/project/${p.slug}`}>View project <ArrowUpRight size={18} aria-hidden="true" /><span className="v2-sr"> {p.title}</span></Link>
           </div>
           {p.image && <img className="v2-shot" src={p.image} alt={p.imageAlt} loading="lazy" />}
         </article>
@@ -163,7 +163,7 @@ function Notes({ data }) {
         {items.map((b) => (
           <article key={b.id}>
             <p className="v2-w">{b.date}{b.category ? `, ${b.category}` : ''}</p>
-            <h3><Link to={`/blog/${b.id}`}>{b.title}</Link></h3>
+            <h3><Link viewTransition to={`/blog/${b.id}`}>{b.title}</Link></h3>
             <p>{b.description}</p>
           </article>
         ))}
