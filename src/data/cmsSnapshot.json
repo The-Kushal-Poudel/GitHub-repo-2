@@ -285,7 +285,9 @@
       "is_visible": true,
       "created_at": "2026-09-11T16:38:33.000000Z",
       "updated_at": "2026-09-11T16:38:33.000000Z",
-      "images": []
+      "images": [],
+      "image": "/project-images/nepal-formation/cover.png",
+      "imageAlt": "Nepal Formation homepage hero section"
     },
     {
       "id": "malekungchha",

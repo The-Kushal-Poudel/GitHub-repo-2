@@ -128,7 +128,7 @@ function mergePortfolio(payload) {
   const backendProjects = cmsSnapshot.projects.map((curated) => {
     const remote = backendBySlug.get(curated.slug);
     // Curated descriptions, roles, status and order are authoritative; keep CMS media when available.
-    return { ...remote, ...curated, images: ["elaichi-restro", "sayumi-travels-and-tours", "converttree"].includes(curated.slug) ? curated.images : (arrayFromJson(remote?.images).length ? remote.images : curated.images) };
+    return { ...remote, ...curated, images: ["elaichi-restro", "sayumi-travels-and-tours", "converttree", "nepal-formation"].includes(curated.slug) ? curated.images : (arrayFromJson(remote?.images).length ? remote.images : curated.images) };
   });
   const projectItems = backendProjects.length
     ? backendProjects.map((project, index) => {
@@ -159,7 +159,7 @@ function mergePortfolio(payload) {
           liveLink: ["Not live", "Under development"].includes(project.status) ? null : (project.live_link || fallback.liveLink || null),
           status: project.status || fallback.status || "Project",
           images,
-          image: hasBackendImageField ? firstImage : (fallback.image || null),
+          image: project.slug === "converttree" ? null : project.slug === "nepal-formation" ? resolveAssetUrl(fallback.image) : (hasBackendImageField ? firstImage : (fallback.image || null)),
           imageAlt: images[0]?.alt || fallback.imageAlt || `${project.title || fallback.title || "Project"} preview`,
           challenge:
             fallback.challenge ||

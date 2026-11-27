@@ -201,8 +201,7 @@ export const portfolioData = {
         tone: "sand",
         status: "Product build",
         liveLink: "https://www.converttree.com/",
-        image: "/project-images/converttree/converttree-cover.png",
-        imageAlt: "ConvertTree all-tools interface and toolbox overview",
+        image: null,
         images: [
           {
             url: "/project-images/converttree/converttree-cover.png",
@@ -252,6 +251,8 @@ export const portfolioData = {
         tone: "plum",
         status: "Website",
         liveLink: "https://nepalformation.com/",
+        image: "/project-images/nepal-formation/cover.png",
+        imageAlt: "Nepal Formation homepage hero section",
       },
       {
         "id": "malekungchha",
