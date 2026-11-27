@@ -26,6 +26,7 @@ export function ScrollProgress({ reducedMotion }) {
 
 export default function Header({ site, navItems }) {
   const [activeSection, setActiveSection] = useState("home");
+  const [overLightSection, setOverLightSection] = useState(false);
   const location = useLocation();
 
   const sectionIds = useMemo(
@@ -59,11 +60,25 @@ export default function Header({ site, navItems }) {
     return () => observer.disconnect();
   }, [location.pathname, sectionIds]);
 
+  useEffect(() => {
+    const updateSurface = () => {
+      const hero = document.getElementById("home");
+      setOverLightSection(location.pathname !== "/" || !hero || hero.getBoundingClientRect().bottom < 110);
+    };
+    updateSurface();
+    window.addEventListener("scroll", updateSurface, { passive: true });
+    window.addEventListener("resize", updateSurface);
+    return () => {
+      window.removeEventListener("scroll", updateSurface);
+      window.removeEventListener("resize", updateSurface);
+    };
+  }, [location.pathname]);
+
   const allNav = [{ id: "home", label: "Home", href: "#home" }, ...navItems];
 
   return (
     <>
-      <header className="cinematic-header">
+      <header className={`cinematic-header ${overLightSection ? "is-on-light" : ""}`}>
         <div className="cinematic-header-inner">
           <Link to="/#home" className="cinematic-brand" aria-label="Go to home">
             <img src="/images/kp-crystal.webp" alt="" aria-hidden="true" />

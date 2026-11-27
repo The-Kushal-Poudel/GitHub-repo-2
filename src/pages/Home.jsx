@@ -28,7 +28,7 @@ export default function Home({ data, reducedMotion }) {
           ".stack-reference-header",
           ".stack-reference-header h2",
           ".stack-reference-header p",
-          ".stack-gallery-card",
+          ".stack-gallery-shell",
           ".stack-reference-footer",
         ].join(","),
         type: "card",
@@ -119,8 +119,7 @@ export default function Home({ data, reducedMotion }) {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add("is-motion-visible");
-          } else {
-            entry.target.classList.remove("is-motion-visible");
+            observer.unobserve(entry.target);
           }
         });
       },

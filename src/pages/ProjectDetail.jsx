@@ -30,7 +30,7 @@ const toneMap = {
     accent: "text-[#725f4d]",
   },
   blue: {
-    cover: "bg-[#3557c8] text-white",
+    cover: "bg-[#e75738] text-white",
     soft: "bg-[#e7ebf8] text-[#171817]",
     accent: "text-[#9fb0ee]",
   },
@@ -47,7 +47,7 @@ const toneMap = {
 };
 
 const labelClass =
-  "text-[10px] font-black uppercase tracking-[0.18em] text-[#3557c8]";
+  "text-[10px] font-black uppercase tracking-[0.18em] text-[#e75738]";
 
 function BrowserVisual({ project, tone }) {
   const image = project.image || project.images?.find((item) => item?.url)?.url;
@@ -156,7 +156,7 @@ function SectionIntro({ number, label, title, children }) {
     <div className="grid gap-4 border-t border-black/[0.09] pt-6 sm:pt-7 md:grid-cols-[160px_1fr] md:gap-12">
       <div>
         <p className="text-[10px] font-black tabular-nums text-black/25">{number}</p>
-        <p className="mt-2 text-[9px] font-black uppercase tracking-[0.16em] text-[#3557c8]">
+        <p className="mt-2 text-[9px] font-black uppercase tracking-[0.16em] text-[#e75738]">
           {label}
         </p>
       </div>
@@ -214,7 +214,7 @@ export default function ProjectDetail({ data }) {
 
   if (!project) {
     return (
-      <div className="detail-page-offset bg-[#f5f3ee]">
+      <div className="detail-page-offset bg-[#eeeae1]">
         <Container className="flex min-h-[70vh] flex-col items-start justify-center py-20">
           <p className={labelClass}>404</p>
           <h1 className="mt-4 text-[2.5rem] font-black leading-none tracking-[-0.05em] sm:text-5xl">
@@ -222,7 +222,7 @@ export default function ProjectDetail({ data }) {
           </h1>
           <Link
             to="/"
-            className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#171817] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#3557c8]"
+            className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#171817] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#e75738]"
           >
             <ArrowLeft size={15} /> Back home
           </Link>
@@ -243,7 +243,7 @@ export default function ProjectDetail({ data }) {
         "Design the user flow and backend behavior together so edge cases have one clear source of truth.",
       ];
   return (
-    <article className="detail-page-offset bg-[#f5f3ee] text-[#171817]">
+    <article className="detail-page-offset bg-[#eeeae1] text-[#171817]">
       <SEO
         title={`${project.title} — Case Study`}
         description={project.description}
@@ -251,7 +251,7 @@ export default function ProjectDetail({ data }) {
         type="article"
       />
 
-      <section className="border-b border-black/[0.08] bg-[#f5f3ee] pb-9 pt-8 sm:pb-14 sm:pt-12 lg:pb-16">
+      <section className="border-b border-black/[0.08] bg-[#eeeae1] pb-9 pt-8 sm:pb-14 sm:pt-12 lg:pb-16">
         <Container>
           <div className="flex items-center justify-between gap-6">
             <Link
@@ -331,7 +331,7 @@ export default function ProjectDetail({ data }) {
                     href={project.liveLink}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 text-sm font-bold text-[#3557c8] transition hover:text-[#171817]"
+                    className="inline-flex items-center gap-2 text-sm font-bold text-[#e75738] transition hover:text-[#171817]"
                   >
                     Visit live project <ExternalLink size={13} />
                   </a>
@@ -401,7 +401,7 @@ export default function ProjectDetail({ data }) {
                       key={decision}
                       className="grid gap-2.5 border-b border-black/[0.08] py-5 sm:grid-cols-[58px_1fr] sm:gap-5 sm:py-6"
                     >
-                      <span className="text-[10px] font-black tabular-nums text-[#3557c8]">
+                      <span className="text-[10px] font-black tabular-nums text-[#e75738]">
                         0{index + 1}
                       </span>
                       <p className="max-w-3xl text-[15px] font-semibold leading-7 text-black/66 sm:text-base sm:leading-8">
@@ -466,7 +466,7 @@ export default function ProjectDetail({ data }) {
                     </p>
                   </div>
                   <div className="rounded-[18px] border border-black/[0.08] bg-[#fbfaf7] p-6 sm:rounded-[22px] sm:p-9">
-                    <p className="text-[9px] font-black uppercase tracking-[0.16em] text-[#3557c8]">
+                    <p className="text-[9px] font-black uppercase tracking-[0.16em] text-[#e75738]">
                       What it demonstrates
                     </p>
                     <p className="mt-5 text-[15px] leading-8 text-black/58">

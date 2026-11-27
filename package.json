@@ -14,7 +14,10 @@
     "sync:portfolio": "node scripts/sync-portfolio.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.0",
+    "@fontsource-variable/newsreader": "^5.3.0",
     "@react-oauth/google": "^0.13.5",
+    "@react-three/fiber": "^9.3.0",
     "@tailwindcss/vite": "^4.3.0",
     "@vercel/analytics": "^2.0.1",
     "framer-motion": "^12.42.0",
@@ -25,8 +28,7 @@
     "react-helmet-async": "^3.0.0",
     "react-router-dom": "^7.18.0",
     "tailwindcss": "^4.3.0",
-    "three": "^0.180.0",
-    "@react-three/fiber": "^9.3.0"
+    "three": "^0.180.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

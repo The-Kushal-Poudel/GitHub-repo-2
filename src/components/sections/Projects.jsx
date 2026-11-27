@@ -49,18 +49,35 @@ function OrbitProject({ project, index, count, rotation }) {
 
 export default function Projects({ projectsSection, reducedMotion = false }) {
   const stageRef = useRef(null);
+  const movedRef = useRef(false);
   const dragRef = useRef({
     active: false,
     lastX: 0,
+    startX: 0,
     velocity: 0,
   });
 
   const [rotation, setRotation] = useState(0);
   const [dragging, setDragging] = useState(false);
   const [paused, setPaused] = useState(false);
+  const [inView, setInView] = useState(false);
 
   useEffect(() => {
-    if (reducedMotion) return undefined;
+    const stage = stageRef.current;
+    if (!stage || !("IntersectionObserver" in window)) {
+      setInView(true);
+      return undefined;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { rootMargin: "100px 0px", threshold: 0 },
+    );
+    observer.observe(stage);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (reducedMotion || !inView || window.matchMedia("(max-width: 720px)").matches) return undefined;
 
     let frame = 0;
     let last = performance.now();
@@ -78,14 +95,15 @@ export default function Projects({ projectsSection, reducedMotion = false }) {
 
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [paused, reducedMotion]);
+  }, [paused, reducedMotion, inView]);
 
   const onPointerDown = (event) => {
+    if (event.pointerType === "touch" || event.button !== 0) return;
+    movedRef.current = false;
     dragRef.current.active = true;
     dragRef.current.lastX = event.clientX;
+    dragRef.current.startX = event.clientX;
     dragRef.current.velocity = 0;
-    setDragging(true);
-    stageRef.current?.setPointerCapture?.(event.pointerId);
   };
 
   const onPointerMove = (event) => {
@@ -93,8 +111,13 @@ export default function Projects({ projectsSection, reducedMotion = false }) {
 
     const dx = event.clientX - dragRef.current.lastX;
     dragRef.current.lastX = event.clientX;
+    if (!movedRef.current) {
+      if (Math.abs(event.clientX - dragRef.current.startX) < 6) return;
+      movedRef.current = true;
+      setDragging(true);
+      stageRef.current?.setPointerCapture?.(event.pointerId);
+    }
     dragRef.current.velocity = dx;
-
     setRotation((value) => value + dx * 0.22);
   };
 
@@ -111,7 +134,7 @@ export default function Projects({ projectsSection, reducedMotion = false }) {
     }
 
     const momentum = dragRef.current.velocity * 0.45;
-    if (Math.abs(momentum) > 0.5) {
+    if (movedRef.current && Math.abs(momentum) > 0.5) {
       setRotation((value) => value + momentum);
     }
   };
@@ -139,6 +162,13 @@ export default function Projects({ projectsSection, reducedMotion = false }) {
           onPointerMove={onPointerMove}
           onPointerUp={releasePointer}
           onPointerCancel={releasePointer}
+          onClickCapture={(event) => {
+            if (movedRef.current) {
+              event.preventDefault();
+              event.stopPropagation();
+              movedRef.current = false;
+            }
+          }}
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => {
             setPaused(false);
@@ -148,7 +178,7 @@ export default function Projects({ projectsSection, reducedMotion = false }) {
             }
           }}
           role="region"
-          aria-label="Interactive project orbit. Drag horizontally to rotate projects."
+          aria-label="Selected projects. Drag horizontally to rotate on desktop or scroll through project cards on mobile."
         >
           <div className="gravity-orbit-rings" aria-hidden="true">
             <i />

@@ -2,18 +2,18 @@
 
 :root {
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: #171817;
-  background: #f5f3ee;
+  color: #28353e;
+  background: #e7e7e7;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
-  --ink: #171817;
-  --ink-soft: #222421;
-  --paper: #f5f3ee;
-  --paper-deep: #ebe8e1;
-  --white: #fbfaf7;
-  --accent: #3557c8;
-  --accent-soft: #e9edf9;
-  --muted: #6e716d;
+  --ink: #28353e;
+  --ink-soft: #45576d;
+  --paper: #e7e7e7;
+  --paper-deep: #dfebf7;
+  --white: #e7e7e7;
+  --accent: #45576d;
+  --accent-soft: #dfebf7;
+  --muted: #778b96;
 }
 
 html {
@@ -34,7 +34,7 @@ a { color: inherit; text-decoration: none; }
 button, input, textarea { font: inherit; }
 
 ::selection {
-  background: #dfe5fb;
+  background: #aac7d5;
   color: var(--ink);
 }
 
@@ -115,7 +115,7 @@ a {
   z-index: 20000;
   transform: translateY(-160%);
   border-radius: 999px;
-  background: #171817;
+  background: #28353e;
   padding: 10px 16px;
   color: #fff;
   font-size: 12px;
@@ -134,18 +134,18 @@ a {
 
 /* ==========================================================================\n   Pinterest / editorial portfolio direction — 2026 refresh\n   Keeps all content/data and routes intact while replacing the public UI.\n   ========================================================================== */
 :root {
-  --ref-bg: #dce3dc;
-  --ref-bg-deep: #cbd5cd;
-  --ref-panel: #edf1ed;
-  --ref-panel-soft: #e5ebe6;
-  --ref-ink: #111815;
-  --ref-muted: #657269;
+  --ref-bg: #dfebf7;
+  --ref-bg-deep: #aac7d5;
+  --ref-panel: #e7e7e7;
+  --ref-panel-soft: #dfebf7;
+  --ref-ink: #28353e;
+  --ref-muted: #778b96;
   --ref-line: rgba(17, 24, 21, 0.16);
-  --ref-accent: #8eff62;
-  --ref-accent-deep: #54c737;
-  --ref-dark: #101713;
-  --ref-white: #f6f8f5;
-  --ref-violet: #5a3372;
+  --ref-accent: #aac7d5;
+  --ref-accent-deep: #778b96;
+  --ref-dark: #28353e;
+  --ref-white: #e7e7e7;
+  --ref-violet: #45576d;
 }
 
 body {
@@ -544,7 +544,7 @@ body {
 .stack-gallery-shell { position:relative; margin:55px -44px 0; padding:20px 0; overflow:hidden; }
 .stack-gallery-rail { display:flex; align-items:center; justify-content:center; gap:12px; min-width:max-content; padding:0 70px; }
 .stack-gallery-card { position:relative; width:220px; min-height:260px; padding:18px; border:1px solid var(--ref-line); background:#d8dfd9; transition:.3s cubic-bezier(.22,1,.36,1); }
-.stack-gallery-card:nth-child(2n) { background:#cbd5cd; }
+.stack-gallery-card:nth-child(2n) { background:#aac7d5; }
 .stack-gallery-card.is-featured { width:300px; min-height:350px; background:#e4e8e3; box-shadow:0 20px 50px rgba(17,24,21,.12); transform:translateY(-10px); }
 .stack-gallery-card:hover { transform:translateY(-8px); }
 .stack-gallery-card.is-featured:hover { transform:translateY(-16px); }
@@ -639,13 +639,13 @@ body {
 .career-card-code { position:absolute; right:18px; bottom:14px; font:700 7px "Courier New",monospace; letter-spacing:.12em; color:rgba(255,255,255,.18); }
 
 /* Blogs */
-.blogs-reference-section { padding:96px 0; background:#edf1ed; }
+.blogs-reference-section { padding:96px 0; background:#e7e7e7; }
 .blogs-reference-head { max-width:850px; margin:0 auto 55px; text-align:center; }
 .blogs-chip { display:inline-flex; margin:0; padding:7px 12px; border-radius:999px; background:white; font:800 8px "Courier New",monospace; letter-spacing:.1em; }
 .blogs-reference-head h2 { margin:18px 0 0; font-size:clamp(3rem,6vw,6rem); line-height:.9; letter-spacing:-.065em; }
 .blogs-reference-head > p:last-child { max-width:620px; margin:18px auto 0; font-size:13px; line-height:1.7; color:var(--ref-muted); }
 .blog-featured-card { display:grid; grid-template-columns:1fr 1.08fr; min-height:390px; overflow:hidden; border:7px solid rgba(255,255,255,.76); border-radius:26px; background:white; box-shadow:0 18px 42px rgba(17,24,21,.08); }
-.blog-featured-art { position:relative; overflow:hidden; background:linear-gradient(145deg,#cbd5cd,#e8ede8); }
+.blog-featured-art { position:relative; overflow:hidden; background:linear-gradient(145deg,#aac7d5,#e8ede8); }
 .blog-ghost-form { position:absolute; left:22%; top:14%; width:38%; height:78%; border-radius:46% 46% 35% 35%; background:rgba(17,24,21,.18); filter:blur(11px); transform:skewX(-7deg); }
 .blog-scan-lines { position:absolute; inset:0; opacity:.35; background:repeating-linear-gradient(0deg,transparent 0 11px,rgba(255,255,255,.4) 11px 12px); }
 .blog-featured-art > span { position:absolute; left:18px; bottom:18px; font:800 8px "Courier New",monospace; }
@@ -705,7 +705,7 @@ body {
 .wave-footer-shapes svg { width:100%; height:100%; display:block; }
 .wave-layer-one { fill:#91a89a; }
 .wave-layer-two { fill:#5f7668; }
-.wave-layer-three { fill:#101713; }
+.wave-layer-three { fill:#28353e; }
 .wave-footer-content { position:absolute; z-index:3; left:50%; bottom:24px; width:min(1420px,calc(100% - 48px)); transform:translateX(-50%); display:grid; grid-template-columns:1fr auto 1fr; gap:24px; align-items:center; color:white; }
 .wave-footer-left { display:flex; align-items:center; gap:11px; }
 .wave-footer-left img { width:42px; height:42px; object-fit:cover; border-radius:50%; }

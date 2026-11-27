@@ -4,7 +4,7 @@ import { Analytics } from "@vercel/analytics/react";
 import { useReducedMotion } from "framer-motion";
 import Header, { ScrollProgress } from "./components/layout/Header";
 import Footer from "./components/layout/Footer";
-import Home from "./pages/Home";
+import StudioHome from "./pages/StudioHome";
 import ProjectDetail from "./pages/ProjectDetail";
 import BlogDetail from "./pages/BlogDetail";
 import NotFound from "./pages/NotFound";
@@ -40,27 +40,28 @@ export default function App() {
   const reducedMotion = useReducedMotion();
   const { data } = usePortfolioData();
   const { site, navItems, profile } = data;
+  const isHome = useLocation().pathname === "/";
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[#dce3dc] text-[#111815]">
+    <div className="min-h-screen overflow-x-clip bg-[#efe9df] text-[#1c1a17]">
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
 
       <RoutePolish reducedMotion={reducedMotion} />
-      <ScrollProgress reducedMotion={reducedMotion} />
-      <Header site={site} navItems={navItems} reducedMotion={reducedMotion} />
+      {!isHome && <ScrollProgress reducedMotion={reducedMotion} />}
+      {!isHome && <Header site={site} navItems={navItems} reducedMotion={reducedMotion} />}
 
       <main id="main-content" tabIndex="-1" className="outline-none">
         <Routes>
-          <Route path="/" element={<Home data={data} reducedMotion={reducedMotion} />} />
+          <Route path="/" element={<StudioHome data={data} reducedMotion={reducedMotion} />} />
           <Route path="/project/:slug" element={<ProjectDetail data={data} reducedMotion={reducedMotion} />} />
           <Route path="/blog/:id" element={<BlogDetail data={data} reducedMotion={reducedMotion} />} />
           <Route path="*" element={<NotFound profile={profile} />} />
         </Routes>
       </main>
 
-      <Footer site={site} profile={profile} />
+      {!isHome && <Footer site={site} profile={profile} />}
       <Analytics />
     </div>
   );

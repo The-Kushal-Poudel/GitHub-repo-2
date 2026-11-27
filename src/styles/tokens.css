@@ -1,0 +1,24 @@
+/* Design tokens. Change the palette here only. */
+:root {
+  --kp-ink: #1c1a17;
+  --kp-muted: #4f4a42;
+  --kp-paper: #efe9df;
+  --kp-card: #f8f4ec;
+  --kp-line: #cfc6b6;
+  --kp-accent: #a8461f;
+  --kp-on-accent: #fff8f0;
+  --kp-deep: #24201b;
+  --kp-on-deep: #f3ece0;
+  --kp-on-deep-muted: #cbc2b2;
+  --kp-ok: #2f8f4e;
+
+  --kp-font-head: "Fraunces", Georgia, serif;
+  --kp-font-body: "Hanken Grotesk", system-ui, sans-serif;
+  --kp-font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+
+  --kp-fs-body: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --kp-fs-small: 0.875rem;
+  --kp-fs-label: 0.8125rem;
+  --kp-fs-h2: clamp(1.75rem, 1.3rem + 2vw, 2.75rem);
+  --kp-fs-h1: clamp(2.5rem, 1.2rem + 6vw, 5.25rem);
+}
